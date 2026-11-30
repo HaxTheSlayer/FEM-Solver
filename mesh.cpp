@@ -4,7 +4,7 @@
 #include <vector>
 
 Mesh CreateMesh(Element e,
-	Eigen::Vector2d lower_bound, Eigen::Vector2d upper_bound)
+    Eigen::Vector2d lower_bound, Eigen::Vector2d upper_bound)
 {
     const int nx = e.x_elements;
     const int ny = e.y_elements;
@@ -73,5 +73,6 @@ Mesh CreateMesh(Element e,
             }
         }
 
-    return mesh;
+        return mesh;
+    }
 }

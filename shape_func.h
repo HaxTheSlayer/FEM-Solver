@@ -49,4 +49,19 @@ inline Eigen::MatrixXd shape_func_grad(
     }
 }
 
+Eigen::MatrixXd Jacobian(
+	int nsd, const std::vector<Eigen::Vector2d>& node_points, 
+	const Eigen::Vector2d& quad_point);
+
+inline Eigen::MatrixXd shape_func_grad_xy(
+    int nsd,
+    const std::vector<Eigen::Vector2d>& node_points,
+    const Eigen::Vector2d& quad_point)
+{
+    const Eigen::MatrixXd J = Jacobian(nsd, node_points, quad_point);
+    const Eigen::MatrixXd dN = shape_func_grad(nsd, quad_point);
+
+    return J.inverse() * dN;
+}
+
 
