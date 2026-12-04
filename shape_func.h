@@ -3,24 +3,25 @@
 #include <vector>
 #include <cmath>
 
-inline std::vector<double> shape_func(int nsd, Eigen::Vector2d reference_cd)
+inline Eigen::MatrixXd shape_func(int nsd, Eigen::Vector2d reference_cd)
 {
 	double xi = reference_cd.x();
 	double eta = reference_cd.y();
-	std::vector<double> val;
 
 	if (nsd == 1)
 	{
-		val = { 0.5 * (1 - xi), 0.5 * (1 + xi) };
+        Eigen::MatrixXd val(1, 2);
+		val << 0.5 * (1 - xi), 0.5 * (1 + xi);
 		return val;
 	}
 	else
 	{
-		val = {
+        Eigen::MatrixXd val(1, 4);
+		val <<
 			0.25 * (1 - xi) * (1 - eta),
 			0.25 * (1 + xi) * (1 - eta),
 			0.25 * (1 + xi) * (1 + eta),
-			0.25 * (1 - xi) * (1 + eta) };
+			0.25 * (1 - xi) * (1 + eta);
 		return val;
 	}
 }

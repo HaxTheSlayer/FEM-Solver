@@ -24,6 +24,9 @@
     <ClCompile Include="shape_func.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="pde_solver.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="mesh.h">
@@ -33,6 +36,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="shape_func.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="pde_solver.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
