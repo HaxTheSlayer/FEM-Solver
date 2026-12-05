@@ -135,12 +135,14 @@
     <ClCompile Include="mesh.cpp" />
     <ClCompile Include="pde_solver.cpp" />
     <ClCompile Include="shape_func.cpp" />
+    <ClCompile Include="stabilization.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="mesh.h" />
     <ClInclude Include="pde_solver.h" />
     <ClInclude Include="quadrature.h" />
     <ClInclude Include="shape_func.h" />
+    <ClInclude Include="stabilization.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

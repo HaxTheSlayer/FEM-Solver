@@ -59,7 +59,10 @@ Mesh CreateMesh(Element e,
                     lower_bound.y() + j * dy
                 );
 
-                // Set boundary[node] here if this node lies on an edge.
+                if (j == 0)  mesh.boundary[node] = 1;           // bottom: B1
+                else if (i == nx) mesh.boundary[node] = 2;      // right:  B2
+                else if (j == ny) mesh.boundary[node] = 3;      // top:    B3
+                else if (i == 0)  mesh.boundary[node] = 4;      // left:   B4
 
                 if (i < nx && j < ny) {
                     const int elem = j * nx + i;
@@ -72,7 +75,6 @@ Mesh CreateMesh(Element e,
                 }
             }
         }
-
-        return mesh;
     }
+    return mesh;
 }
